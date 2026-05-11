@@ -1,119 +1,179 @@
 "use client";
+
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center px-6 relative overflow-hidden"
+      className="relative min-h-screen bg-black overflow-hidden"
     >
-      {/* Subtle background grid / atmosphere */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
+      <motion.p
+  initial={{ opacity: 0, y: 10 }}
+  animate={{ opacity: 1, y: 0 }}
+  className="
+    absolute
+    top-[22%]
 
-      <div className="max-w-5xl mx-auto text-center relative z-10">
-        {/* Greeting */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-sm text-neon-blue mb-4 tracking-widest uppercase"
+    /* mobile */
+    left-1/2
+    -translate-x-1/2
+    text-center
+
+    /* desktop */
+    md:left-[20%]
+    md:translate-x-0
+    md:text-left
+
+    z-30
+    text-white
+    text-sm
+    sm:text-lg
+    md:text-2xl
+    tracking-[0.15em]
+    font-medium
+    whitespace-nowrap
+  "
+>
+  HI, I&apos;M
+</motion.p>
+
+      {/* MAIN HERO */}
+      <div className="relative w-full h-screen flex items-center justify-center">
+        {/* BIG TEXT */}
+        <h1
+          className="
+    absolute
+    z-10
+    text-white
+    font-bold
+    leading-none
+    tracking-[-0.05em]
+    select-none
+    mb-30
+    /* smaller on mobile */
+    text-[24vw]
+    sm:text-[22vw]
+    md:text-[24vw]
+    lg:text-[20vw]
+  "
         >
-          Hi, I&apos;m Ahmed
-        </motion.p>
+          AHMED
+        </h1>
 
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-4xl md:text-6xl font-bold leading-tight text-[#E8EDF2]"
-        >
-          Frontend Developer
-        </motion.h1>
-
-        {/* Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-6 text-white/50 max-w-2xl mx-auto text-lg font-light"
-        >
-          I build fast, interactive, and visually engaging web applications
-          using React &amp; Next.js, with a strong background in graphic design.
-        </motion.p>
-
-        {/* CTA Buttons */}
+        {/* IMAGE */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          className="
+            absolute
+            z-20
+            bottom-0
+            w-[95vw]
+            sm:w-[80vw]
+            md:w-[65vw]
+            lg:w-[52vw]
+            xl:w-[45vw]
+            max-w-[850px]
+          "
         >
-          {/* Primary */}
-          <a
-            href="#projects"
-            aria-label="View my projects"
-            className="px-6 py-3  bg-neon-blue text-white font-medium hover:opacity-80 transition-all"
-          >
-            View Projects
-          </a>
-
-          {/* Secondary */}
-          <a
-            href="#contact"
-            aria-label="Contact me"
-            className="px-6 py-3  border border-white/20 text-white hover:border-neon-blue hover:text-neon-blue transition-all"
-          >
-            Contact Me
-          </a>
+          <Image
+            src="/profile.png"
+            alt="Ahmed"
+            width={1200}
+            height={1200}
+            priority
+            className="w-full h-auto object-contain"
+          />
         </motion.div>
+
+        {/* RIGHT TEXT */}
+        <motion.p
+  initial={{ opacity: 0, x: 15 }}
+  animate={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.6 }}
+  className="
+    absolute
+    top-[60%]
+
+    /* mobile */
+    left-1/2
+    -translate-x-1/2
+    text-center
+
+    /* desktop */
+    md:left-auto
+    md:right-[17%]
+    md:translate-x-0
+    md:text-left
+
+    z-30
+    text-white
+    text-[15px]
+    sm:text-xs
+    md:text-base
+    font-medium
+    whitespace-nowrap
+  "
+>
+  Make your ideas a reality
+</motion.p>
       </div>
 
-      {/* Scroll hint chevron */}
-      {mounted && (
-        <motion.div
+      {/* BOTTOM CONTENT */}
+      <div
+        className="
+          absolute
+          bottom-3
+          left-1/2
+          -translate-x-1/2
+          z-30
+          text-center
+          w-full
+          px-4
+        "
+      >
+        <motion.h2
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="
+            text-main
+            font-extrabold
+            leading-none
+            tracking-[-0.04em]
+            text-[9vw]
+            sm:text-[9vw]
+            md:text-[7vw]
+            lg:text-[5vw]
+          "
+        >
+          WEB DEVELOPER
+        </motion.h2>
+
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+          transition={{ delay: 0.2 }}
+          className="
+            mt-2
+            text-white/70
+            text-[9px]
+            sm:text-xs
+            md:text-sm
+            leading-relaxed
+            max-w-[700px]
+            mx-auto
+          "
         >
-          <span className="text-xs text-white/30 tracking-widest uppercase">
-            scroll
-          </span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-            className="text-white/30"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 6l5 5 5-5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </motion.div>
-        </motion.div>
-      )}
+          I build fast, interactive, and visually engaging web applications
+          using
+          <br className="hidden md:block" />
+          React & Next.js, with a strong background in graphic design.
+        </motion.p>
+      </div>
     </section>
   );
 }

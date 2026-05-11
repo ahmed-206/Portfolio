@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
+import { Tajawal } from "next/font/google";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
+const tajawal = Tajawal({
+  subsets: ["arabic"],
+  weight: ["400", "500", "700"],
+  variable: "--font-tajawal",
 });
+
 import StarBackground from "./components/StarBackground";
-import CustomCursor from "./components/CustomCursor";
+// import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
-
-
 
 export const metadata: Metadata = {
   title: "Ahmad Portfolio | Junior Developer",
@@ -24,18 +23,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`scroll-smooth ${inter.variable}`}
-    >
-      <body className="antialised selection:bg-neon-blue selection:text-white font-sans">
+    <html lang="en" className={`scroll-smooth ${tajawal.variable}`}>
+      <body className="antialised selection:bg-main selection:text-white font-sans">
         <StarBackground />
-        <CustomCursor />
+        {/* <CustomCursor /> */}
         <Navbar />
-        <main className="relative z-10">
-          {children}
-        </main>
-        </body>
+        <main className="relative z-10">{children}</main>
+      </body>
     </html>
   );
 }

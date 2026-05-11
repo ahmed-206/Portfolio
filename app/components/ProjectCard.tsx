@@ -1,11 +1,11 @@
-'use client'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import type { Project } from '../data/projects'
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import type { Project } from "../data/projects";
 
 interface ProjectCardProps {
-  project: Project
-  index?: number
+  project: Project;
+  index?: number;
 }
 
 export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
@@ -15,7 +15,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
-      className="group relative flex flex-col rounded-xl border border-white/10 bg-white/5 overflow-hidden hover:border-neon-blue/40 transition-all duration-300"
+      className="group relative flex flex-col rounded-xl border border-white/10 bg-white/5 overflow-hidden hover:border-main/40 transition-all duration-300"
     >
       {/* Cover image */}
       <div className="relative w-full aspect-video overflow-hidden bg-white/5">
@@ -43,11 +43,11 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
             items?.map((item) => (
               <span
                 key={`${category}-${item}`}
-                className="px-2 py-0.5 rounded text-xs bg-neon-blue/10 text-neon-blue border border-neon-blue/20"
+                className="px-2 py-0.5 rounded text-xs bg-main/10 text-main border border-main/20"
               >
                 {item}
               </span>
-            ))
+            )),
           )}
         </div>
 
@@ -59,7 +59,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View live demo of ${project.title}`}
-              className="px-4 py-2 rounded-md bg-neon-blue text-white text-sm font-medium hover:opacity-80 transition-all"
+              className="px-4 py-2 rounded-md bg-main text-white text-sm font-medium hover:opacity-80 transition-all"
             >
               Live Demo
             </a>
@@ -70,7 +70,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View source code of ${project.title} on GitHub`}
-              className="px-4 py-2 rounded-md border border-white/20 text-white text-sm hover:border-neon-blue hover:text-neon-blue transition-all"
+              className="px-4 py-2 rounded-md border border-white/20 text-white text-sm hover:border-main hover:text-main transition-all"
             >
               GitHub
             </a>
@@ -81,5 +81,5 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
         </div>
       </div>
     </motion.article>
-  )
+  );
 }

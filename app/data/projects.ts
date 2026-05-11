@@ -41,7 +41,7 @@ This project helps users manage their expenses using AI.
       Payments: ["Stripe"],
       AI_Integration: ["OpenAI API"],
     },
-    image: "/aibudgetCover.jpg",
+    image: "/aibudgetplannerCover.jpg",
     imageAlt: "aibudgetCover",
     live: "#",
     github: "#",

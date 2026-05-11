@@ -27,19 +27,17 @@ const mdComponents: Components = {
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="text-sm font-semibold text-neon-blue mt-6 mb-2 tracking-widest uppercase">
+    <h3 className="text-sm font-semibold text-main mt-6 mb-2 tracking-widest uppercase">
       {children}
     </h3>
   ),
   p: ({ children }) => (
     <p className="text-white/70 leading-7 mb-4">{children}</p>
   ),
-  ul: ({ children }) => (
-    <ul className="space-y-2 mb-4 ml-2">{children}</ul>
-  ),
+  ul: ({ children }) => <ul className="space-y-2 mb-4 ml-2">{children}</ul>,
   li: ({ children }) => (
     <li className="flex gap-3 text-white/70 text-sm leading-relaxed">
-      <span className="mt-2 w-1 h-1 rounded-full bg-neon-blue flex-shrink-0" />
+      <span className="mt-2 w-1 h-1 rounded-full bg-main flex-shrink-0" />
       <span>{children}</span>
     </li>
   ),
@@ -47,7 +45,7 @@ const mdComponents: Components = {
     <strong className="text-white font-semibold">{children}</strong>
   ),
   code: ({ children }) => (
-    <code className="px-1.5 py-0.5 rounded bg-white/10 text-neon-blue text-xs font-mono">
+    <code className="px-1.5 py-0.5 rounded bg-white/10 text-main text-xs font-mono">
       {children}
     </code>
   ),
@@ -70,11 +68,12 @@ export default async function ProjectPage({
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const allTech = Object.values(project.tech).flat().filter(Boolean) as string[];
+  const allTech = Object.values(project.tech)
+    .flat()
+    .filter(Boolean) as string[];
 
   return (
     <main className="min-h-screen bg-black text-white">
-
       {/* ── Hero banner ───────────────────────── */}
       <div className="relative w-full h-[340px] md:h-[420px] overflow-hidden">
         <Image
@@ -93,8 +92,20 @@ export default async function ProjectPage({
             href="/#projects"
             className="flex items-center gap-2 text-white/60 hover:text-white text-sm transition-colors"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 3L5 8l5 5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             Back to projects
           </Link>
@@ -103,7 +114,7 @@ export default async function ProjectPage({
         {/* Title pinned to bottom of hero */}
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-8">
           <div className="max-w-6xl mx-auto">
-            <p className="text-neon-blue text-xs tracking-widest uppercase mb-2 font-medium">
+            <p className="text-main text-xs tracking-widest uppercase mb-2 font-medium">
               Case Study
             </p>
             <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight">
@@ -115,10 +126,8 @@ export default async function ProjectPage({
 
       {/* ── Body: content + sidebar ───────────── */}
       <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-12">
-
         {/* ── Main README content ─────────────── */}
         <article className="flex-1 min-w-0">
-
           {/* Short description */}
           <p className="text-white/60 text-lg leading-relaxed mb-10 pb-8 border-b border-white/10">
             {project.description}
@@ -132,7 +141,6 @@ export default async function ProjectPage({
 
         {/* ── Sidebar ────────────────────────── */}
         <aside className="w-full lg:w-72 shrink-0 flex flex-col gap-5">
-
           {/* Links card */}
           <div className="rounded-xl border border-white/10 bg-white/5 p-5 flex flex-col gap-3">
             <h2 className="text-[10px] font-bold tracking-widest text-white/40 uppercase mb-1">
@@ -145,12 +153,33 @@ export default async function ProjectPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View live demo of ${project.title}`}
-                className="flex items-center gap-3 px-4 py-2.5 rounded-md bg-neon-blue text-white text-sm font-medium hover:opacity-80 transition-all"
+                className="flex items-center gap-3 px-4 py-2.5 rounded-md bg-main text-white text-sm font-medium hover:opacity-80 transition-all"
               >
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.4" />
-                  <path d="M5.5 8c0-2 1-4 2.5-4s2.5 2 2.5 4-1 4-2.5 4S5.5 10 5.5 8Z" stroke="currentColor" strokeWidth="1.4" />
-                  <path d="M1.5 8h13M3 5h10M3 11h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="8"
+                    cy="8"
+                    r="6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="M5.5 8c0-2 1-4 2.5-4s2.5 2 2.5 4-1 4-2.5 4S5.5 10 5.5 8Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="M1.5 8h13M3 5h10M3 11h10"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
                 </svg>
                 Live Demo
               </a>
@@ -166,9 +195,15 @@ export default async function ProjectPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View source code of ${project.title} on GitHub`}
-                className="flex items-center gap-3 px-4 py-2.5 rounded-md border border-white/20 text-white text-sm hover:border-neon-blue hover:text-neon-blue transition-all"
+                className="flex items-center gap-3 px-4 py-2.5 rounded-md border border-white/20 text-white text-sm hover:border-main hover:text-main transition-all"
               >
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
                   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
                 </svg>
                 View on GitHub
@@ -196,14 +231,14 @@ export default async function ProjectPage({
                       {technologies.map((t) => (
                         <span
                           key={t}
-                          className="text-xs px-2.5 py-1 rounded border border-neon-blue/20 bg-neon-blue/10 text-neon-blue"
+                          className="text-xs px-2.5 py-1 rounded border border-main/20 bg-main/10 text-main"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
                   </div>
-                ) : null
+                ) : null,
               )}
             </div>
           </div>
@@ -224,7 +259,6 @@ export default async function ProjectPage({
               ))}
             </div>
           </div>
-
         </aside>
       </div>
 
@@ -235,8 +269,20 @@ export default async function ProjectPage({
             href="/#projects"
             className="text-white/50 hover:text-white text-sm transition-colors flex items-center gap-2"
           >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 3L5 8l5 5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             All projects
           </Link>
@@ -245,7 +291,6 @@ export default async function ProjectPage({
           </span>
         </div>
       </div>
-
     </main>
   );
 }
