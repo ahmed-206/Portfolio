@@ -14,7 +14,7 @@ export default function Hero() {
   animate={{ opacity: 1, y: 0 }}
   className="
     absolute
-    top-[22%]
+    top-[35%]
 
     /* mobile */
     left-1/2
@@ -22,6 +22,7 @@ export default function Hero() {
     text-center
 
     /* desktop */
+    md:top-[22%]
     md:left-[20%]
     md:translate-x-0
     md:text-left
@@ -62,7 +63,7 @@ export default function Hero() {
           AHMED
         </h1>
 
-        {/* IMAGE */}
+       
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -96,7 +97,7 @@ export default function Hero() {
   transition={{ duration: 0.6 }}
   className="
     absolute
-    top-[60%]
+    top-[52%]
 
     /* mobile */
     left-1/2
@@ -104,6 +105,7 @@ export default function Hero() {
     text-center
 
     /* desktop */
+    md:top-[60%]
     md:left-auto
     md:right-[17%]
     md:translate-x-0
