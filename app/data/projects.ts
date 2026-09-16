@@ -65,9 +65,36 @@ This system is designed to simplify clinic operations.
       Database: ["PostgreSQL"],
       Testing: ["Vitest, React Testing Library"],
     },
-    image: "/doctoriCover.jpg",
+    image: "/doctori.jpg",
     imageAlt: "doctoriCover",
     live: "https://clinic-management-system-umber.vercel.app",
     github: "https://github.com/ahmed-206/Clinic-management-system/tree/main",
+  },
+  {
+    slug: "traveture",
+    title: "Traveture - Tour Booking Platform",
+    description:
+      "A full-stack tour discovery and booking platform where users browse tours, book available seats in real time, and pay securely with Stripe — all backed by a role-based admin system.",
+    content: `
+Traveture is a complete travel booking system built to handle real-world booking logic, not just a static catalog.
+
+### Features:
+- Users browse, filter, and search tours with interactive maps, images, and reviews.
+- Real-time seat availability per start date prevents double-booking, even under concurrent requests.
+- Secure checkout and payment confirmation powered by Stripe, with signed webhook verification.
+- Cookie-based JWT authentication with access/refresh tokens, password recovery, and profile management.
+- Users can save favourite tours, manage their bookings, and cancel eligible ones.
+- Role-based access control separates regular users, lead-guides, and admins across the entire API.
+    `,
+    tech: {
+      Frontend: ["React.js", "TypeScript", "Tailwind", "TanStack Query"],
+      Backend: ["Node.js", "Express", "JWT Auth", "Stripe"],
+      Database: ["MongoDB", "Mongoose"],
+      Testing: ["Vitest, Supertest"],
+    },
+    image: "/traveture.jpg",
+    imageAlt: "travetureCover",
+    live: "https://traveture.vercel.app",
+    github: "https://github.com/ahmed-206/traveture",
   },
 ];

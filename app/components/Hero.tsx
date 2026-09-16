@@ -77,7 +77,7 @@ export default function Hero() {
             md:w-[65vw]
             lg:w-[52vw]
             xl:w-[45vw]
-            max-w-[850px]
+            max-w-212.5
           "
         >
           <Image
@@ -118,6 +118,7 @@ export default function Hero() {
     md:text-base
     font-medium
     whitespace-nowrap
+   
   "
 >
   Make your ideas a reality
@@ -166,14 +167,14 @@ export default function Hero() {
             sm:text-xs
             md:text-sm
             leading-relaxed
-            max-w-[700px]
+            max-w-175
             mx-auto
           "
         >
           I build fast, interactive, and visually engaging web applications
           using
           <br className="hidden md:block" />
-          React & Next.js, with a strong background in graphic design.
+          React, Next.js & Node.js, with a strong background in graphic design.
         </motion.p>
       </div>
     </section>
