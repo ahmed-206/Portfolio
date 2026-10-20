@@ -20,33 +20,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "ai-budget-planner",
-    title: "Mr outfit - AI Budget Planner",
-    description:
-      "An innovative E-commerce platform that redefines fashion shopping. This project transforms the traditional shopping experience by integrating an AI-powered Outfit Planner that suggests complete looks based on the user's budget and occasion.",
-    content: `
-This project helps users manage their expenses using AI.
-
-### Features:
-- AI Budget Planner: Users input their budget and occasion (e.g., Wedding, Casual, Business), and the AI suggests the best outfit combinations from the store.
-- Full E-commerce Functionality: Product browsing, shopping cart, and secure checkout.
-- Admin Dashboard: Comprehensive management for products, inventory, and sales analytics.
-- Secure Authentication: User management and protected routes.
-- Modern UI/UX: Fully responsive and clean interface.
-    `,
-    tech: {
-      Frontend: ["Next.js", "TypeScript", "Tailwind"],
-      Authentication: ["Clerk"],
-      Database: ["Prisma"],
-      Payments: ["Stripe"],
-      AI_Integration: ["OpenAI API"],
-    },
-    image: "/aibudgetplannerCover.jpg",
-    imageAlt: "aibudgetCover",
-    live: "#",
-    github: "#",
-  },
-  {
     slug: "clinic-management-system",
     title: "Doctori - Clinic Management System",
     description:
@@ -65,7 +38,7 @@ This system is designed to simplify clinic operations.
       Database: ["PostgreSQL"],
       Testing: ["Vitest, React Testing Library"],
     },
-    image: "/doctori.jpg",
+    image: "/doctorii.jpg",
     imageAlt: "doctoriCover",
     live: "https://clinic-management-system-umber.vercel.app",
     github: "https://github.com/ahmed-206/Clinic-management-system/tree/main",

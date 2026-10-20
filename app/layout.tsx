@@ -13,8 +13,8 @@ import StarBackground from "./components/StarBackground";
 import Navbar from "./components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Ahmad Portfolio | Junior Developer",
-  description: "A high end, futuristic space-themed portfolio junior developer",
+  title: "Ahmad Ramadan",
+  description: "junior developer",
 };
 
 export default function RootLayout({

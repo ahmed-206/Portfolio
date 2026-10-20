@@ -5,16 +5,11 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 
-/* ─────────────────────────────────────────────
-   Static params for Next.js SSG
-───────────────────────────────────────────── */
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-/* ─────────────────────────────────────────────
-   Markdown component overrides — GitHub-style
-───────────────────────────────────────────── */
+
 const mdComponents: Components = {
   h1: ({ children }) => (
     <h1 className="text-2xl font-bold text-white mt-10 mb-4 pb-3 border-b border-white/10">
@@ -37,7 +32,7 @@ const mdComponents: Components = {
   ul: ({ children }) => <ul className="space-y-2 mb-4 ml-2">{children}</ul>,
   li: ({ children }) => (
     <li className="flex gap-3 text-white/70 text-sm leading-relaxed">
-      <span className="mt-2 w-1 h-1 rounded-full bg-main flex-shrink-0" />
+      <span className="mt-2 w-1 h-1 rounded-full bg-main shrink-0" />
       <span>{children}</span>
     </li>
   ),
@@ -56,9 +51,7 @@ const mdComponents: Components = {
   ),
 };
 
-/* ─────────────────────────────────────────────
-   Page
-───────────────────────────────────────────── */
+
 export default async function ProjectPage({
   params,
 }: {
@@ -74,8 +67,8 @@ export default async function ProjectPage({
 
   return (
     <main className="min-h-screen bg-black text-white">
-      {/* ── Hero banner ───────────────────────── */}
-      <div className="relative w-full h-[340px] md:h-[420px] overflow-hidden">
+      
+      <div className="relative w-full h-85 md:h-105 overflow-hidden">
         <Image
           src={project.image}
           alt={project.imageAlt ?? project.title}
@@ -83,32 +76,12 @@ export default async function ProjectPage({
           priority
           className="object-cover"
         />
-        {/* bottom fade to black */}
+     
         <div className="absolute inset-0 bg-linear-to-b from-black/30 via-black/50 to-black" />
 
         {/* Back link */}
         <div className="absolute top-6 left-6">
-          <Link
-            href="/#projects"
-            className="flex items-center gap-2 text-white/60 hover:text-white text-sm transition-colors"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M10 3L5 8l5 5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            Back to projects
-          </Link>
+          
         </div>
 
         {/* Title pinned to bottom of hero */}
